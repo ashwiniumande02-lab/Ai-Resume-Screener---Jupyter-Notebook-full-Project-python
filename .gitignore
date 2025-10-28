@@ -1,0 +1,144 @@
+🧠 AI Resume Screener — Project Description
+🎯 Goal
+
+The goal of the AI Resume Screener is to automatically evaluate and rank resumes based on their relevance to a given job description. This system helps recruiters quickly identify the most qualified candidates by analyzing skills, experience, and text similarity.
+
+⚙️ Technologies Used
+
+Python – Core programming language
+
+NLP (Natural Language Processing) – For text analysis and understanding
+
+Hugging Face Transformers – Used for Named Entity Recognition (NER)
+
+Sentence Transformers – Used for semantic text similarity
+
+Scikit-learn – Used for TF-IDF and cosine similarity
+
+Pandas, NumPy – For data handling and processing
+
+NLTK – For text cleaning and tokenization
+
+🧩 Key Skills Demonstrated
+
+Named Entity Recognition (NER)
+
+Text preprocessing and normalization
+
+Text similarity analysis
+
+Keyword matching and TF-IDF
+
+Resume ranking and scoring
+
+Data export and visualization
+
+📋 Project Workflow
+1. Data Input
+
+The system takes:
+
+A job description (as text)
+
+Multiple resumes (as plain text or parsed from PDF/DOCX files)
+
+These documents are the main input for analysis.
+
+2. Text Preprocessing
+
+Resumes and job descriptions often contain noise such as URLs, punctuation, and inconsistent formatting.
+Preprocessing cleans the text by:
+
+Removing special characters, URLs, and emails
+
+Converting text to lowercase
+
+Reducing multiple spaces
+
+Keeping only meaningful words
+
+This ensures that the NLP models can work efficiently and accurately.
+
+3. Named Entity Recognition (NER)
+
+The Hugging Face NER pipeline identifies and extracts key entities such as:
+
+Skills (e.g., Python, TensorFlow, Docker)
+
+Organizations (e.g., Google, AWS)
+
+Job titles and roles (e.g., Data Scientist, NLP Engineer)
+
+Both the job description and each resume are processed through NER, and the extracted entities are compared later for overlap.
+
+4. Semantic Similarity using Sentence Transformers
+
+Using a pretrained model (all-MiniLM-L6-v2), both the job description and resumes are converted into vector embeddings — numerical representations of meaning.
+Cosine similarity is then used to measure how closely each resume matches the job description semantically.
+
+This step captures the contextual meaning of words — for example, it can understand that “machine learning expert” is similar to “AI specialist.”
+
+5. Keyword Matching
+
+A list of required skills or keywords is defined based on the job requirements (e.g., Python, Transformers, AWS, Docker).
+Each resume is scanned for these keywords, and a score is assigned based on how many appear in the text.
+
+This step ensures candidates are screened for specific technical or domain skills.
+
+6. TF-IDF Similarity (Optional Metric)
+
+TF-IDF (Term Frequency–Inverse Document Frequency) is used to measure how important certain words are within resumes relative to the job description.
+Cosine similarity is again applied to compare the textual overlap.
+
+This provides an additional keyword-based matching layer.
+
+7. NER Overlap
+
+The entities (skills, organizations, roles) extracted from resumes are compared with those found in the job description.
+A NER overlap score is calculated as the proportion of shared entities.
+
+This helps evaluate whether a candidate’s experience directly matches the job’s expectations.
+
+8. Weighted Scoring System
+
+Three main metrics are combined into a final weighted score:
+
+Semantic Similarity (55%) — captures meaning and context
+
+Keyword Score (25%) — captures technical relevance
+
+NER Overlap (20%) — captures domain alignment
+
+Each resume’s overall compatibility is computed using these weights, and candidates are ranked in descending order of relevance.
+
+9. Output and Ranking
+
+The final results are displayed and exported as:
+
+A DataFrame table (Name, Scores, Entities, Rank)
+
+CSV or JSON file for further analysis or HR systems
+
+This helps recruiters instantly see which candidates are the best match for the role.
+
+📈 Example Interpretation
+Candidate	Description
+Alice Smith	High match — experience with Python, Hugging Face, and AWS closely matches the job description.
+Carol Lee	Strong NLP background and academic experience; slightly fewer deployment tools mentioned.
+Bob Johnson	Some NLP exposure, but lacks specific tools (e.g., Transformers, AWS).
+🚀 Future Enhancements
+
+Add resume file parsing (PDF/DOCX → text) using python-docx or pdfminer.six
+
+Integrate with Flask/FastAPI for a web-based HR dashboard
+
+Enable bulk screening for hundreds of resumes
+
+Add bias and fairness checks (e.g., anonymizing names/locations)
+
+Improve model accuracy with fine-tuned NER models on resume datasets
+
+✅ Project Outcome
+
+This AI Resume Screener demonstrates how Natural Language Processing (NLP) can automate the initial candidate screening process.
+It reduces manual effort, improves hiring speed, and ensures more data-driven, consistent evaluations for recruiters.
